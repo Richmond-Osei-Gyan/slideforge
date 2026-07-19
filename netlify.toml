@@ -2,5 +2,13 @@
   functions = "netlify/functions"
 
 [functions]
+  # The function will be available at /.netlify/functions/api
+  # We'll redirect all requests to it
   [functions.api]
-    path = "api"
+    # No need to set path here; we'll use redirects
+
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
